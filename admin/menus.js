@@ -7,7 +7,8 @@
     { key: "pages", label: "動態頁面", href: "/admin/pages.html", icon: "pages", permission: "pages.read" },
     { key: "users", label: "使用者", href: "/admin/users.html", icon: "users", permission: "users.read" },
     { key: "menus", label: "選單管理", href: "/admin/menus.html", icon: "menus", permission: "menus.read" },
-    { key: "roles", label: "角色權限", href: "/admin/roles.html", icon: "roles", permission: "roles.read" }
+    { key: "roles", label: "角色權限", href: "/admin/roles.html", icon: "roles", permission: "roles.read" },
+    { key: "activity", label: "操作記錄", href: "/admin/activity.html", icon: "activity", permission: "audit.read" }
   ];
   var ADMIN_PERMS = {
     "users.read": true,
@@ -15,7 +16,8 @@
     "menus.read": true,
     "menus.write": true,
     "roles.read": true,
-    "roles.write": true
+    "roles.write": true,
+    "audit.read": true
   };
   var state = {
     items: [],
@@ -188,7 +190,7 @@
     }).join("") + '<option value="custom"' + (featureValue === "custom" ? " selected" : "") + ">自訂連結</option>";
     var icons = [
       ["inquiry", "詢問"], ["content", "內容"], ["media", "媒體"], ["pages", "頁面"],
-      ["users", "使用者"], ["menus", "選單"], ["roles", "角色"], ["link", "連結"]
+      ["users", "使用者"], ["menus", "選單"], ["roles", "角色"], ["activity", "記錄"], ["link", "連結"]
     ];
     return '<form id="menu-form">' +
       "<h2>" + (creating ? "新增選單" : "編輯選單") + "</h2>" +

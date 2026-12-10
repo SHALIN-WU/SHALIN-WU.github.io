@@ -135,6 +135,15 @@ async function verifyEnvBootstrap(env, username, password) {
   return verifyPassword(password, config.password);
 }
 
+function sessionUser(user) {
+  return {
+    id: user.id,
+    username: user.username,
+    displayName: user.displayName,
+    role: user.role
+  };
+}
+
 export async function authenticateUser(env, username, password) {
   const normalized = String(username || "").trim().toLowerCase();
   if (!normalized || !password) return null;
@@ -142,22 +151,17 @@ export async function authenticateUser(env, username, password) {
   if (env.DB) {
     const existing = await getUserByUsername(env.DB, normalized);
     if (existing) {
-      if (!existing.active) return null;
+      if (!existing.active) return { ok: false, reason: "disabled", user: sessionUser(existing) };
       const ok = await verifyPassword(password, existing.passwordHash);
-      if (!ok) return null;
+      if (!ok) return { ok: false, reason: "bad_password", user: sessionUser(existing) };
       await touchLastLogin(env.DB, existing.id);
-      return {
-        id: existing.id,
-        username: existing.username,
-        displayName: existing.displayName,
-        role: existing.role
-      };
+      return { ok: true, user: sessionUser(existing) };
     }
 
     const total = await countUsers(env.DB);
     if (total === 0) {
       const bootOk = await verifyEnvBootstrap(env, username, password);
-      if (!bootOk) return null;
+      if (!bootOk) return { ok: false, reason: "unknown", user: null };
       const created = await createUser(env.DB, {
         username: getAuthConfig(env).username,
         displayName: "系統管理員",
@@ -167,24 +171,22 @@ export async function authenticateUser(env, username, password) {
         active: true
       });
       await touchLastLogin(env.DB, created.id);
-      return {
-        id: created.id,
-        username: created.username,
-        displayName: created.displayName,
-        role: created.role
-      };
+      return { ok: true, user: sessionUser(created) };
     }
-    return null;
+    return { ok: false, reason: "unknown", user: null };
   }
 
   const bootOk = await verifyEnvBootstrap(env, username, password);
-  if (!bootOk) return null;
+  if (!bootOk) return { ok: false, reason: "unknown", user: null };
   const config = getAuthConfig(env);
   return {
-    id: "env-admin",
-    username: config.username,
-    displayName: "系統管理員",
-    role: "admin"
+    ok: true,
+    user: {
+      id: "env-admin",
+      username: config.username,
+      displayName: "系統管理員",
+      role: "admin"
+    }
   };
 }
 

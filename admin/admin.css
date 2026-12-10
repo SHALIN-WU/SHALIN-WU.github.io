@@ -470,6 +470,8 @@ button { cursor: pointer; }
 }
 .filter-field.search { flex: 1 1 14rem; min-width: 12rem; }
 .filter-field.narrow { flex: 0 1 8.5rem; }
+.filter-field.wide { flex: 1.2 1 18rem; min-width: 16rem; }
+.filter-field.date { flex: 0 1 11.5rem; min-width: 10.5rem; }
 .toolbar-actions {
   display: flex;
   flex-wrap: wrap;
@@ -567,6 +569,22 @@ button { cursor: pointer; }
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+.account-cell a.handle {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.active-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: #f4f7fb;
+}
+.active-filter[hidden] { display: none; }
+.active-filter p { margin: 0; font-weight: 650; }
 
 .pager {
   display: flex;
@@ -747,7 +765,9 @@ button { cursor: pointer; }
   .brand-lockup .brand-sub { display: none; }
   .user-chip-meta span { display: none; }
   .filter-field.search,
-  .filter-field.narrow { flex: 1 1 100%; }
+  .filter-field.narrow,
+  .filter-field.wide,
+  .filter-field.date { flex: 1 1 100%; }
 }
 
 .content-form { padding: 1.15rem 1.2rem 1.4rem; }

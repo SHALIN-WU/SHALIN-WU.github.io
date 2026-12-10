@@ -45,7 +45,8 @@
     "menus.read": true,
     "menus.write": true,
     "roles.read": true,
-    "roles.write": true
+    "roles.write": true,
+    "audit.read": true
   };
 
   function formHtml(draft) {
@@ -65,7 +66,7 @@
     return '<form id="role-form">' +
       "<h2>" + (draft.id ? "編輯角色" : "新增角色") + "</h2>" +
       '<p class="ref">' + (lockedAdmin
-        ? "管理員固定保留系統設定（使用者、選單、角色），避免改完後側欄消失。其餘權限可以調整。代碼不可修改。"
+        ? "管理員固定保留系統設定（使用者、選單、角色、操作記錄），避免改完後側欄消失。其餘權限可以調整。代碼不可修改。"
         : "勾選「管理」時會一併帶上對應的檢視權限。已建立的角色代碼不可修改。") + "</p>" +
       '<div class="form-grid">' +
       (draft.id
@@ -94,7 +95,7 @@
       return input.value;
     });
     if (state.draft.key === "admin") {
-      ["users.read", "users.write", "menus.read", "menus.write", "roles.read", "roles.write"].forEach(function (key) {
+      Object.keys(ADMIN_LOCKED).forEach(function (key) {
         if (permissions.indexOf(key) < 0) permissions.push(key);
       });
     }

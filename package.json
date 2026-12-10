@@ -23,6 +23,7 @@
     "db:roles:local": "wrangler d1 execute northgo-inquiries --local --file=./migrations/0008_inquiry_roles.sql",
     "db:roles": "wrangler d1 execute northgo-inquiries --remote --file=./migrations/0008_inquiry_roles.sql",
     "db:admin-system:local": "wrangler d1 execute northgo-inquiries --local --file=./migrations/0009_restore_admin_system.sql",
+    "db:activity:local": "wrangler d1 execute northgo-inquiries --local --file=./migrations/0010_activity.sql",
     "db:admin-system": "wrangler d1 execute northgo-inquiries --remote --file=./migrations/0009_restore_admin_system.sql",
     "deploy": "npm run prepare:dist && wrangler pages deploy dist --project-name=northgo",
     "hash-password": "node server/hash-password.mjs"

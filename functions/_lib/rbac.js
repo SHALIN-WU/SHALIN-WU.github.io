@@ -20,7 +20,8 @@ export const PERMISSIONS = [
   { key: "menus.read", label: "檢視選單", group: "選單" },
   { key: "menus.write", label: "管理選單", group: "選單" },
   { key: "roles.read", label: "檢視角色", group: "角色" },
-  { key: "roles.write", label: "管理角色", group: "角色" }
+  { key: "roles.write", label: "管理角色", group: "角色" },
+  { key: "audit.read", label: "檢視操作記錄", group: "系統" }
 ];
 
 const PERMISSION_KEYS = PERMISSIONS.map((item) => item.key);
@@ -44,14 +45,15 @@ const ADMIN_SYSTEM_PERMISSIONS = [
   "menus.read",
   "menus.write",
   "roles.read",
-  "roles.write"
+  "roles.write",
+  "audit.read"
 ];
 
 export function adminPermissionKeys() {
   return PERMISSION_KEYS.filter((key) => !SCOPE_ONLY.has(key));
 }
 
-export const MENU_ICONS = ["folder", "inquiry", "content", "media", "pages", "users", "menus", "roles", "link"];
+export const MENU_ICONS = ["folder", "inquiry", "content", "media", "pages", "users", "menus", "roles", "activity", "link"];
 
 const MENU_SEED = [
   ["menu-content", null, "content-group", "內容管理", "", "folder", "", 10, 1, 1],
@@ -62,7 +64,8 @@ const MENU_SEED = [
   ["menu-pages", "menu-content", "pages", "動態頁面", "/admin/pages.html", "pages", "pages.read", 40, 0, 1],
   ["menu-users", "menu-system", "users", "使用者", "/admin/users.html", "users", "users.read", 10, 0, 1],
   ["menu-menus", "menu-system", "menus", "選單管理", "/admin/menus.html", "menus", "menus.read", 20, 0, 1],
-  ["menu-roles", "menu-system", "roles", "角色權限", "/admin/roles.html", "roles", "roles.read", 30, 0, 1]
+  ["menu-roles", "menu-system", "roles", "角色權限", "/admin/roles.html", "roles", "roles.read", 30, 0, 1],
+  ["menu-activity", "menu-system", "activity", "操作記錄", "/admin/activity.html", "activity", "audit.read", 40, 0, 1]
 ];
 
 let ready = false;

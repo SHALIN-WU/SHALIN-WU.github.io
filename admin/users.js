@@ -14,7 +14,8 @@
     removeAvatar: false,
     accountOnly: false,
     roles: [],
-    canWrite: false
+    canWrite: false,
+    canAudit: false
   };
 
   var tableBody = document.getElementById("user-table-body");
@@ -110,12 +111,16 @@
         var roleIcon = user.role === "admin" ? S.ICONS.star : S.ICONS.user;
         var canEditRow = state.canWrite || isMe;
         var canDelete = state.canWrite && !isMe;
+        var handle = state.canAudit
+          ? '<a class="handle" href="/admin/activity.html?userId=' + encodeURIComponent(user.id) +
+            '" title="查看操作記錄">@' + S.esc(user.username) + "</a>"
+          : '<span class="handle">@' + S.esc(user.username) + "</span>";
         return (
           "<tr data-id=\"" + S.esc(user.id) + "\">" +
             "<td>" +
               '<div class="account-cell">' +
                 S.avatarHtml(user, "tiny") +
-                '<span class="handle">@' + S.esc(user.username) + "</span>" +
+                handle +
                 (isMe ? '<span class="badge you">你</span>' : "") +
               "</div>" +
             "</td>" +
@@ -479,6 +484,7 @@
     .then(function (me) {
       state.me = me;
       state.canWrite = S.hasPermission(me, "users.write");
+      state.canAudit = S.hasPermission(me, "audit.read");
       createBtn.hidden = !state.canWrite;
       return loadUsers();
     })
